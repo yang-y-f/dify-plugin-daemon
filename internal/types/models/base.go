@@ -8,9 +8,9 @@ import (
 )
 
 type Model struct {
-	ID        string    `gorm:"column:id;primaryKey;type:uuid;default:uuid_generate_v4()" json:"id"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+    ID        string    `gorm:"column:id;primaryKey;type:char(36)" json:"id"`
+    CreatedAt time.Time `json:"created_at"`
+    UpdatedAt time.Time `json:"updated_at"`
 }
 
 func (m *Model) BeforeCreate(tx *gorm.DB) (err error) {

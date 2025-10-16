@@ -6,13 +6,13 @@
 
 ## Configuration
 
-Configure PostgreSQL/MySQL in `.env`:
+Configure MySQL in `.env`:
 ```bash
-DB_TYPE=postgresql  # or mysql
+DB_TYPE=mysql
 DB_HOST=localhost
 DB_DATABASE=dify_plugin
-DB_USERNAME=postgres
-DB_PASSWORD=password
+DB_USERNAME=root
+DB_PASSWORD=difyai123456
 ```
 
 ## Query Builder Pattern

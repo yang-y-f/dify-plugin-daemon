@@ -39,11 +39,13 @@ func (config *Config) SetDefault() {
 	setDefaultBoolPtr(&config.PipVerbose, true)
 	setDefaultInt(&config.DifyInvocationWriteTimeout, 5000)
 	setDefaultInt(&config.DifyInvocationReadTimeout, 240000)
-	if config.DBType == "postgresql" {
-		setDefaultString(&config.DBDefaultDatabase, "postgres")
-	} else if config.DBType == "mysql" {
-		setDefaultString(&config.DBDefaultDatabase, "mysql")
-	}
+    if config.DBType == "postgresql" {
+        setDefaultString(&config.DBDefaultDatabase, "postgres")
+    } else {
+        // default to MySQL when unspecified or set to mysql
+        setDefaultString(&config.DBDefaultDatabase, "mysql")
+        config.DBType = "mysql"
+    }
 	setDefaultBoolPtr(&config.HealthApiLogEnabled, true)
 }
 

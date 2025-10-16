@@ -117,8 +117,8 @@ type Config struct {
 	RedisSentinelPassword      string  `envconfig:"REDIS_SENTINEL_PASSWORD"`
 	RedisSentinelSocketTimeout float64 `envconfig:"REDIS_SENTINEL_SOCKET_TIMEOUT"`
 
-	// database
-	DBType            string `envconfig:"DB_TYPE" default:"postgresql"`
+    // database
+    DBType            string `envconfig:"DB_TYPE" default:"mysql"`
 	DBUsername        string `envconfig:"DB_USERNAME" validate:"required"`
 	DBPassword        string `envconfig:"DB_PASSWORD" validate:"required"`
 	DBHost            string `envconfig:"DB_HOST" validate:"required"`

@@ -27,17 +27,17 @@ func autoMigrate() error {
 		return err
 	}
 
-	// check if "declaration" column exists in Plugin/ServerlessRuntime/ToolInstallation/AIModelInstallation/AgentStrategyInstallation
-	// drop the "declaration" column not null constraint if exists
-	ignoreDeclarationColumn := func(table string) error {
-		if DifyPluginDB.Migrator().HasColumn(table, "declaration") {
-			// remove NOT NULL constraint on declaration column
-			if err := DifyPluginDB.Exec("ALTER TABLE " + table + " ALTER COLUMN declaration DROP NOT NULL").Error; err != nil {
-				return err
-			}
-		}
-		return nil
-	}
+    // drop the "declaration" column NOT NULL constraint for PostgreSQL only
+    ignoreDeclarationColumn := func(table string) error {
+        if DifyPluginDB.Dialector.Name() == "postgres" {
+            if DifyPluginDB.Migrator().HasColumn(table, "declaration") {
+                if err := DifyPluginDB.Exec("ALTER TABLE " + table + " ALTER COLUMN declaration DROP NOT NULL").Error; err != nil {
+                    return err
+                }
+            }
+        }
+        return nil
+    }
 
 	tables := []string{
 		"plugins",
